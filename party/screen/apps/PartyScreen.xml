@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+        default-menu-title="Party" default-menu-index="1" require-authentication="anonymous-all">
+
+    <transition name="createParty">
+        <service-call name="create#party.Party" in-map="context"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createPerson">
+        <service-call name="party.PartyServices.create#Person" in-map="context"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createPartyGroup">
+        <service-call name="party.PartyServices.create#PartyGroup" in-map="context"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="party.Party" list="partyList">
+        </entity-find>
+        <entity-find entity-name="party.Person" list="personList">
+        </entity-find>
+        <entity-find entity-name="party.PartyGroup" list="partyGroupList">
+        </entity-find>
+    </actions>
+
+    <widgets>
+        <label text="Party Management" type="h2"/>
+        
+        <container-dialog id="CreatePartyDialog" button-text="Add Party">
+
+            <form-single name="CreatePartyForm" transition="createParty">
+                <field name="partyId"><default-field><text-line/></default-field></field>
+                <field name="partyTypeEnumId">
+                    <default-field title="Party Type">
+                        <drop-down>
+                            <entity-options key="${enumId}" text="${description}">
+                                <entity-find entity-name="moqui.basic.Enumeration">
+                                    <econdition field-name="enumTypeId" value="PartyType"/>
+                                </entity-find>
+                            </entity-options>
+                        </drop-down>
+                    </default-field>
+                </field>
+                <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+            </form-single>
+
+        </container-dialog>
+
+        <container-dialog id="CreatePersonDialog" button-text="Add Person">
+            <form-single name="CreatePersonForm" transition="createPerson">
+                <field name="partyId">
+                    <default-field title="Select Party">
+                        <drop-down>
+                            <entity-options key="${partyId}" text="${partyId}">
+                                <entity-find entity-name="party.Party">
+                                    <econdition field-name="partyTypeEnumId" value="PERSON"/>
+                                </entity-find>
+                            </entity-options>
+                        </drop-down>
+                    </default-field>
+                </field>
+                <field name="firstName"><default-field><text-line/></default-field></field>
+                <field name="lastName"><default-field><text-line/></default-field></field>
+                <field name="dateOfBirth"><default-field><date-time type="date"/></default-field></field>
+                <field name="submitButton"><default-field title="Create Person"><submit/></default-field></field>
+            </form-single>
+
+        </container-dialog>
+
+        <container-dialog id="CreatePartyGroupDialog" button-text="Add Party Group">
+            <form-single name="CreatePartyGroupForm" transition="createPartyGroup">
+                <field name="partyId">
+                    <default-field title="Select Party">
+                        <drop-down>
+                            <entity-options key="${partyId}" text="${partyId}">
+                                <entity-find entity-name="party.Party">
+                                    <econdition field-name="partyTypeEnumId" value="PARTY_GROUP"/>
+                                </entity-find>
+                            </entity-options>
+                        </drop-down>
+                    </default-field>
+                </field>
+                <field name="groupName"><default-field><text-line/></default-field></field>
+                <field name="description"><default-field><text-line/></default-field></field>
+                <field name="submitButton"><default-field title="Create Party Group"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="PartyList" list="partyList" paginate="false">
+            <auto-fields-entity entity-name="party.Party" field-type="find-display"/>
+            <field name="partyTypeEnumId">
+                <default-field title="Party Type">
+                    <display-entity entity-name="moqui.basic.Enumeration" text="${description}"/>
+                </default-field>
+            </field>
+        </form-list>
+
+        <form-list name="person" list="personList" paginate="false">
+            <auto-fields-entity entity-name="party.Person" field-type="find-display"/>
+        </form-list>
+
+        <form-list name="partyGroup" list="partyGroupList" paginate="false">
+            <auto-fields-entity entity-name="party.PartyGroup" field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

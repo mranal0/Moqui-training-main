@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <service verb="create" noun="Person" type="script"
+             location="component://party/script/party/PersonServices.groovy" method="createPerson">
+        <description>Create a Person record. Requires an existing Party record.</description>
+        
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="firstName" required="true"/>
+            <parameter name="lastName" required="true"/>
+            <parameter name="dateOfBirth" type="Date"/>
+        </in-parameters>
+        
+        <out-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="message" required="true"/>
+        </out-parameters>
+    </service>
+
+    <service verb="create" noun="PartyGroup" type="script"
+             location="component://party/script/party/PersonServices.groovy" method="createPartyGroup">
+        <description>Create a PartyGroup record. Requires an existing Party record.</description>
+        
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="groupName" required="true"/>
+            <parameter name="description"/>
+        </in-parameters>
+        
+        <out-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="message" required="true"/>
+        </out-parameters>
+    </service>
+
+</services>

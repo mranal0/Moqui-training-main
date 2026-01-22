@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<entity-facade-xml type="seed">
+
+    <!-- enumerations -->
+    <moqui.basic.EnumerationType description="Party Type" enumTypeId="PartyType"/>
+    <moqui.basic.Enumeration description="Person" enumId="PERSON" enumTypeId="PartyType"/>
+    <moqui.basic.Enumeration description="Party Group" enumId="PARTY_GROUP" enumTypeId="PartyType"/>
+    
+    <moqui.basic.EnumerationType description="Contact Mechanism Type" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Email" enumId="EMAIL" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Telecom Number" enumId="TELECOM_NUMBER" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Postal Address" enumId="POSTAL_ADDRESS" enumTypeId="ContactMechType"/>
+
+    <!-- sample person -->
+    <party.Party partyId="P001" partyTypeEnumId="PERSON" createdDate="2026-01-15 10:30:00"/>
+    <party.Person partyId="P001" firstName="Mranal" lastName="Sawle" dateOfBirth="1998-03-12"/>
+
+    <party.Party partyId="P002" partyTypeEnumId="PERSON" createdDate="2026-01-16 14:20:00"/>
+    <party.Person partyId="P002" firstName="Siddharth" lastName="Rawal" dateOfBirth="1997-08-25"/>
+
+    <!-- sample organizations -->
+    <party.Party partyId="G001" partyTypeEnumId="PARTY_GROUP" createdDate="2026-01-10 09:00:00"/>
+    <party.PartyGroup partyId="G001" groupName="HotWax Systems" description="Enterprise software solutions"/>
+
+    <party.Party partyId="G002" partyTypeEnumId="PARTY_GROUP" createdDate="2026-01-12 11:15:00"/>
+    <party.PartyGroup partyId="G002" groupName="HotWax Commerce" description="Omnichannel commerce platform"/>
+
+    <!-- contacts -->
+    <party.ContactMech contactMechId="EMAIL_001" contactMechTypeId="EMAIL" 
+                       infoString="mranal.sawle@hotwax.co" createdDate="2026-01-15 10:30:00"/>
+    <party.ContactMech contactMechId="PHONE_001" contactMechTypeId="TELECOM_NUMBER" 
+                       infoString="+91-9876543210" createdDate="2026-01-15 10:30:00"/>
+    <party.ContactMech contactMechId="EMAIL_002" contactMechTypeId="EMAIL" 
+                       infoString="siddharth.rawal@hotwax.co" createdDate="2026-01-16 14:20:00"/>
+    <party.ContactMech contactMechId="PHONE_002" contactMechTypeId="TELECOM_NUMBER" 
+                       infoString="+91-9123456789" createdDate="2026-01-16 14:20:00"/>
+    <party.ContactMech contactMechId="EMAIL_003" contactMechTypeId="EMAIL" 
+                       infoString="info@hotwaxsystems.com" createdDate="2026-01-10 09:00:00"/>
+    <party.ContactMech contactMechId="EMAIL_004" contactMechTypeId="EMAIL" 
+                       infoString="support@hotwaxcommerce.com" createdDate="2026-01-12 11:15:00"/>
+
+    <party.PartyContactMech partyId="P001" contactMechId="EMAIL_001" fromDate="2026-01-15 10:30:00"/>
+    <party.PartyContactMech partyId="P001" contactMechId="PHONE_001" fromDate="2026-01-15 10:30:00"/>
+    <party.PartyContactMech partyId="P002" contactMechId="EMAIL_002" fromDate="2026-01-16 14:20:00"/>
+    <party.PartyContactMech partyId="P002" contactMechId="PHONE_002" fromDate="2026-01-16 14:20:00"/>
+    <party.PartyContactMech partyId="G001" contactMechId="EMAIL_003" fromDate="2026-01-10 09:00:00"/>
+    <party.PartyContactMech partyId="G002" contactMechId="EMAIL_004" fromDate="2026-01-12 11:15:00"/>
+
+</entity-facade-xml> -->

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/rest-api-3.xsd"
+          name="party" displayName="Party REST API" version="1.0.0"
+          description="REST API for Party management">
+
+    <!-- Create Person Endpoint -->
+    <method type="post">
+        <entity name="Person" operation="create"/>
+        <service name="party.PartyServices.create#Person"/>
+        <response>
+            <parameter name="partyId"/>
+            <parameter name="message"/>
+        </response>
+    </method>
+
+    <!-- Get Party Endpoint -->
+    <method type="get">
+        <entity name="Party" operation="one"/>
+        <parameter name="partyId" required="true"/>
+    </method>
+
+    <!-- List Parties Endpoint -->
+    <method type="get" path="list">
+        <entity name="Party" operation="list"/>
+    </method>
+
+</resource>
